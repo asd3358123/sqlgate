@@ -149,6 +149,34 @@ The template DSL and the matcher library are documented in
   `execution_unknown` never-retry rule, and batch-atomicity tradeoffs.
 - [SECURITY.md](SECURITY.md) — how to report a vulnerability.
 
+## Releasing
+
+Publishing to PyPI is automated by [`.github/workflows/publish.yml`](.github/workflows/publish.yml)
+via **Trusted Publishing** (OIDC) — no API token is ever stored in the repo. One-time setup,
+then every release is a tag push.
+
+**One-time — register the trusted publisher on PyPI:**
+
+1. Create the project on PyPI (a first manual upload, or reserve the name), then go to
+   **PyPI → your project → Settings → Publishing → Add a trusted publisher → GitHub**.
+2. Fill in: **Owner** `asd3358123`, **Repository** `sqlgate`, **Workflow name**
+   `publish.yml`, **Environment** `pypi`.
+3. In this repo: **Settings → Environments → New environment → `pypi`** (the name the
+   workflow's `publish` job runs in). Optionally add a required reviewer so a release
+   waits for your approval.
+
+**Each release:**
+
+```bash
+# bump version in pyproject.toml + sqlgate/__init__.py and update CHANGELOG.md first, then:
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+The tag triggers the workflow: it builds the sdist + wheel, runs `twine check`, and
+publishes to PyPI through OIDC. Watch it under the repo's **Actions** tab. To dry-run the
+build locally first: `python -m build && twine check dist/*`.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
