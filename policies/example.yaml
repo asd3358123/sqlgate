@@ -1,0 +1,126 @@
+# sqlgate example policy — a generic subscriptions-style app.
+# This is the policy the test suite and the engine both target. It demonstrates every
+# built-in matcher. Copy it, rename tables/columns to your schema, and delete what you
+# don't need. Anything NOT described by a template can never take the auto lane.
+version: 1
+
+limits:
+  max_statements: 200      # hard cap on statements per batch
+  auto_max_rows: 10        # per-statement impact above this leaves the auto lane -> human review
+  approved_max_rows: 1000  # absolute ceiling; even a human-approved bypass is blocked above this
+
+databases:
+  main:
+    tables:
+      - accounts        # subscription rows
+      - wallets         # per-user soft-currency balance
+      - entitlements    # time-boxed perks (e.g. an "unlimited" package)
+      - usage_counts    # per-period usage counters
+  ledger:
+    tables:
+      - diamonds        # hard-currency balance, separate service/db
+
+# A named value shape reused by *_userref matchers: the canonical "look up a user by email"
+# subquery. If you remove this block, userref matchers accept only integer user ids.
+value_shapes:
+  identity_subquery:
+    table: users
+    id_column: id
+    email_column: email
+    extra_eq:
+      biz_type: 1
+
+templates:
+  # UPDATE accounts SET <subset of these> WHERE id = <int> | id IN (<ints>)
+  - id: subscription_reset
+    statement: update
+    database: main
+    table: accounts
+    set:
+      subset_of:
+        - plan_id
+        - status
+        - plan_type
+        - updated_at
+        - period_start
+        - period_end
+        - source
+    where: { matcher: id_eq_or_in_ints }
+
+  # INSERT accounts with EXACTLY this column set (values validated as static scalars by hard rules)
+  - id: subscription_insert
+    statement: insert
+    database: main
+    table: accounts
+    columns:
+      equals:
+        - user_id
+        - account_type
+        - status
+        - plan_id
+        - cancel_at_period_end
+        - period_start
+        - period_end
+        - metadata
+        - created_at
+        - updated_at
+        - deleted_at
+        - plan_type
+
+  # UPDATE wallets SET credits = credits + <int|int/int> WHERE user_id = <int|identity_subquery>
+  - id: wallet_credit
+    statement: update
+    database: main
+    table: wallets
+    set:
+      subset_of: [credits]
+      constraints:
+        credits: { matcher: self_increment_int }
+    where: { matcher: user_id_eq_userref }
+
+  # UPDATE entitlements SET <subset> WHERE id = <int> | user_id = <int>
+  - id: entitlement_extend
+    statement: update
+    database: main
+    table: entitlements
+    set:
+      subset_of: [period_start, period_end, deleted_at, updated_at]
+    where: { matcher: id_or_user_id_eq_int }
+
+  # INSERT entitlements with EXACTLY this column set
+  - id: entitlement_insert
+    statement: insert
+    database: main
+    table: entitlements
+    columns:
+      equals: [user_id, period_start, period_end, metadata, created_at, updated_at]
+
+  # UPDATE usage_counts SET count = 0 WHERE id = (latest-by-period subquery) AND user_id = <userref>
+  - id: usage_reset
+    statement: update
+    database: main
+    table: usage_counts
+    set:
+      subset_of: [count]
+      constraints:
+        count: { matcher: literal_zero }
+    where: { matcher: latest_pkg_and_user }
+
+  # UPDATE diamonds SET diamond = diamond + <int>[, updated_at=...] WHERE user_id = <int>
+  - id: diamond_credit
+    statement: update
+    database: ledger
+    table: diamonds
+    set:
+      subset_of: [diamond, updated_at]
+      constraints:
+        diamond: { matcher: self_increment_int }
+    where: { matcher: user_id_eq_int }
+
+  # INSERT diamonds with EXACTLY this column set
+  - id: diamond_insert
+    statement: insert
+    database: ledger
+    table: diamonds
+    columns:
+      equals: [user_id, diamond, created_at, updated_at, deleted_at]

@@ -1,0 +1,14 @@
+{
+  "//": "Drop this into your MCP client config (e.g. Claude Code's .mcp.json / claude_desktop_config.json). Replace the absolute SQLGATE_POLICY path. The dryrun+fake defaults below write to NO database; switch SQLGATE_EXECUTOR/SQLGATE_READ_CHANNEL to real backends (see .env.example) once you trust your policy.",
+  "mcpServers": {
+    "sqlgate": {
+      "command": "python",
+      "args": ["-m", "sqlgate.server"],
+      "env": {
+        "SQLGATE_POLICY": "/absolute/path/to/policies/example.yaml",
+        "SQLGATE_EXECUTOR": "dryrun",
+        "SQLGATE_READ_CHANNEL": "fake"
+      }
+    }
+  }
+}
