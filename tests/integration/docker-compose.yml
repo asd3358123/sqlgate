@@ -1,0 +1,17 @@
+# Throwaway Postgres for the integration tests.
+#   docker compose -f tests/integration/docker-compose.yml up -d
+#   export SQLGATE_TEST_PG_DSN=postgresql://postgres:itpw@localhost:5455/postgres
+#   pytest tests/integration -v
+#   docker compose -f tests/integration/docker-compose.yml down
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: itpw
+    ports:
+      - "5455:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

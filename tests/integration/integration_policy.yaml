@@ -1,0 +1,20 @@
+# Minimal policy for the Postgres integration test: one table, one template.
+# Kept tiny so the test only has to create a single table.
+version: 1
+limits:
+  max_statements: 200
+  auto_max_rows: 10
+  approved_max_rows: 100
+databases:
+  main:
+    tables: [wallets]
+templates:
+  - id: wallet_credit
+    statement: update
+    database: main
+    table: wallets
+    set:
+      subset_of: [credits]
+      constraints:
+        credits: { matcher: self_increment_int }
+    where: { matcher: user_id_eq_int }
