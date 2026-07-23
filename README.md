@@ -75,7 +75,7 @@ pre-check, "execute" — without a database.
 ```bash
 pip install -e ".[dev]"     # or: pip install sqlgate
 
-# A statement that matches the wallet_credit template -> auto_executed (dry-run, no DB touched)
+# A statement that matches the wallet_credit template -> auto (rule-level verdict, no DB touched)
 sqlgate check --db main \
   --sql "UPDATE wallets SET credits = credits + 100 WHERE user_id = 42"
 

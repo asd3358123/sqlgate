@@ -39,5 +39,5 @@ sqlgate is pre-1.0. Security fixes are applied to the latest released version on
 
 | version | supported |
 |---|---|
-| 0.1.x | ✅ |
-| < 0.1.0 | ❌ |
+| 0.2.x | ✅ |
+| < 0.2.0 | ❌ |

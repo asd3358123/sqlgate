@@ -66,4 +66,5 @@ real bypass attempts.
 - **Docs** — architecture, adversarial-testing catalog, threat model, and idempotency
   guide.
 
+[0.2.0]: https://github.com/asd3358123/sqlgate/releases/tag/v0.2.0
 [0.1.0]: https://github.com/asd3358123/sqlgate/releases/tag/v0.1.0

@@ -26,7 +26,10 @@ class SupersetChannel(ReadChannel):
     def run_counts(self, db: str, indexed_sqls: list[str]) -> dict[int, int]:
         import requests
 
-        base = os.environ["SUPERSET_BASE_URL"].rstrip("/")
+        base = os.environ.get("SUPERSET_BASE_URL")
+        if not base:
+            raise ReadChannelError("SUPERSET_BASE_URL is not set")
+        base = base.rstrip("/")
         session = requests.Session()
         token = self._login(session, base)
         headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
@@ -41,9 +44,13 @@ class SupersetChannel(ReadChannel):
         return counts
 
     def _login(self, session, base: str) -> str:
+        username = os.environ.get("SUPERSET_USERNAME")
+        password = os.environ.get("SUPERSET_PASSWORD")
+        if not username or not password:
+            raise ReadChannelError("SUPERSET_USERNAME / SUPERSET_PASSWORD are not set")
         r = session.post(f"{base}/api/v1/security/login", json={
-            "username": os.environ["SUPERSET_USERNAME"],
-            "password": os.environ["SUPERSET_PASSWORD"],
+            "username": username,
+            "password": password,
             "provider": os.environ.get("SUPERSET_PROVIDER", "db"),
             "refresh": False,
         }, timeout=DEFAULT_TIMEOUT)

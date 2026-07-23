@@ -61,11 +61,14 @@ class ArcheryClient:
     @classmethod
     def from_env(cls, role: str) -> "ArcheryClient":
         """role in {submitter, approver}; credentials from ARCHERY_* env vars."""
-        return cls(
-            os.environ["ARCHERY_URL"],
-            os.environ[f"ARCHERY_{role.upper()}_USER"],
-            os.environ[f"ARCHERY_{role.upper()}_PASS"],
-        )
+        url = os.environ.get("ARCHERY_URL")
+        user = os.environ.get(f"ARCHERY_{role.upper()}_USER")
+        password = os.environ.get(f"ARCHERY_{role.upper()}_PASS")
+        if not url or not user or not password:
+            raise RuntimeError(
+                f"ARCHERY_URL / ARCHERY_{role.upper()}_USER / ARCHERY_{role.upper()}_PASS are not set"
+            )
+        return cls(url, user, password)
 
     def _access_token(self) -> str:
         # Access tokens are short-lived; reuse within 10 minutes, otherwise refetch.
