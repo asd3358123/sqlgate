@@ -4,7 +4,7 @@ Runs the derived COUNT(*) queries against a **read replica** in a single read-on
 transaction. Point ``SQLGATE_READ_DSN`` at a replica / read-only role so the pre-check
 can never write, even by accident.
 
-``psycopg`` is an optional dependency (``pip install sqlgate[postgres]``) and is imported
+``psycopg`` is an optional dependency (the ``postgres`` extra) and is imported
 lazily inside the method so the base package works without it.
 """
 import os

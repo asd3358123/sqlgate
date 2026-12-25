@@ -26,7 +26,7 @@ def build_mcp():
         from mcp.server.fastmcp import FastMCP
     except ImportError as e:  # pragma: no cover - optional dep
         raise SystemExit(
-            "the sqlgate MCP server needs the MCP SDK: pip install 'sqlgate[mcp]'"
+            "the sqlgate MCP server needs the MCP SDK: run pip install -e '.[mcp]' in your sqlgate clone"
         ) from e
 
     policy = load_policy(os.environ.get("SQLGATE_POLICY") or DEFAULT_POLICY)

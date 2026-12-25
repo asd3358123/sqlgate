@@ -39,7 +39,7 @@ def _requests():
         import requests
     except ImportError as e:  # pragma: no cover - optional dep
         raise RuntimeError(
-            "ArcheryExecutor needs requests: pip install 'sqlgate[superset]'"
+            "ArcheryExecutor needs requests: run pip install -e '.[superset]' in your sqlgate clone"
         ) from e
     return requests
 

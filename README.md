@@ -72,8 +72,12 @@ That combination is harmless: the `dryrun` executor writes to nothing and the `f
 channel returns a constant count. You can walk the entire green path — rules,
 pre-check, "execute" — without a database.
 
+sqlgate is not on PyPI yet, so install it from a clone (the example policy the commands
+below rely on lives in the repo too):
+
 ```bash
-pip install -e ".[dev]"     # or: pip install sqlgate
+git clone https://github.com/asd3358123/sqlgate && cd sqlgate
+pip install -e ".[dev]"
 
 # A statement that matches the wallet_credit template -> auto (rule-level verdict, no DB touched)
 sqlgate check --db main \
@@ -152,8 +156,8 @@ The template DSL and the matcher library are documented in
 ## Releasing
 
 Publishing to PyPI is automated by [`.github/workflows/publish.yml`](.github/workflows/publish.yml)
-via **Trusted Publishing** (OIDC) — no API token is ever stored in the repo. One-time setup,
-then every release is a tag push.
+via **Trusted Publishing** (OIDC) — no API token is ever stored in the repo. Nothing has been
+published yet; do the one-time setup first, then every release is a tag push.
 
 **One-time — register the trusted publisher on PyPI:**
 

@@ -1,6 +1,6 @@
 """DryRunExecutor -- the safe out-of-the-box default.
 
-Executes nothing. Makes ``pip install sqlgate && sqlgate submit`` harmless: the
+Executes nothing. Makes a fresh install followed by ``sqlgate submit`` harmless: the
 auto lane is a no-op until a real executor is configured. The quickstart demo can
 walk the full green path (rules -> precheck -> "execute") without ever touching a
 database.

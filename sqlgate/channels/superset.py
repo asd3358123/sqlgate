@@ -5,7 +5,7 @@ pre-check sees the same production data an operator would. The call shape mirror
 reference implementation's ``run_counts`` (requests-synchronous port of the Superset
 ``run_sql`` flow): API login -> CSRF token -> ``/api/v1/sqllab/execute/``.
 
-``requests`` is an optional dependency (``pip install sqlgate[superset]``) and is imported
+``requests`` is an optional dependency (the ``superset`` extra) and is imported
 lazily inside the methods so the base package works without it.
 """
 import os

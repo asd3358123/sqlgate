@@ -26,7 +26,7 @@ def _psycopg():
         import psycopg
     except ImportError as e:  # pragma: no cover - optional dep
         raise RuntimeError(
-            "PostgresExecutor needs psycopg: pip install 'sqlgate[postgres]'"
+            "PostgresExecutor needs psycopg: run pip install -e '.[postgres]' in your sqlgate clone"
         ) from e
     return psycopg
 

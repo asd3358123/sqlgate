@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.0] — 2026-07-23
+## 0.2.0 — 2026-07-23
 
 ### Added
 
@@ -30,7 +30,7 @@ All notable changes to this project are documented here. The format is based on
   Each previously graded `needs_human_review` (approvable into a whole-table mutation)
   instead of the mandated `rejected`.
 
-## [0.1.0] — 2026-07-23
+## 0.1.0 — 2026-07-23
 
 Initial public release. A generalized, dependency-abstracted rewrite of a production
 system that ran 55 real write statements with zero human intervention while blocking
@@ -65,6 +65,3 @@ real bypass attempts.
   the row-count gates, the approved-bypass hard guards, and `execution_unknown` mapping.
 - **Docs** — architecture, adversarial-testing catalog, threat model, and idempotency
   guide.
-
-[0.2.0]: https://github.com/asd3358123/sqlgate/releases/tag/v0.2.0
-[0.1.0]: https://github.com/asd3358123/sqlgate/releases/tag/v0.1.0
